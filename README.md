@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Purple Squad
 
-## Getting Started
+Purple Squad is a premium home-services marketplace built with Next.js, TypeScript, Tailwind CSS, Zustand, Zod, and Supabase.
 
-First, run the development server:
+## Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quality Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npx tsc --noEmit
+npm run lint
+npm test
+npm run build
+```
 
-## Learn More
+## Production Readiness
 
-To learn more about Next.js, take a look at the following resources:
+Phase 5 adds environment validation, health/readiness endpoints, security headers, support tickets, notification read state, refund requests, payment reconciliation foundations, technician assignment conflict checks, SLA tables, and production runbooks.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+See:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `docs/phase-5-production-readiness.md`
+- `docs/phase-6-staging-verification.md`
+- `docs/production-checklist.md`
 
-## Deploy on Vercel
+## Supabase Backend
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Phase 3 backend files live in:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `supabase/migrations`
+- `supabase/seed.sql`
+- `src/lib/supabase`
+- `src/repositories`
+- `src/app/actions`
+
+Copy `.env.example` to `.env.local` and configure Supabase credentials. See `docs/phase-3-backend.md` for local setup, migrations, RLS checks, and known Phase 3 limits.
+
+Useful commands:
+
+```bash
+npm run supabase:start
+npm run supabase:reset
+```
+
+These require Docker Desktop or Podman on PATH.
+
+## Razorpay Sandbox
+
+Phase 4 adds server-side Razorpay order creation, signature verification, webhook handling, payment attempts, retry architecture, and invoice/refund foundations.
+
+Required environment variables:
+
+- `NEXT_PUBLIC_RAZORPAY_KEY_ID`
+- `RAZORPAY_KEY_SECRET`
+- `RAZORPAY_WEBHOOK_SECRET`
+
+The secret values must remain server-only. Webhook URL:
+
+```text
+/api/webhooks/razorpay
+```
